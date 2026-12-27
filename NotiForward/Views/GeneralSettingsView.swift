@@ -35,6 +35,22 @@ struct GeneralSettingsView: View {
                 ))
                 Text(L("If hidden, open \(appName) again to restore the menu bar icon."))
                     .font(.caption).foregroundStyle(.secondary)
+#if !APP_STORE
+                if model.isAccessibilityAuthorized {
+                    Toggle("实时捕获通知横幅", isOn: Binding(
+                        get: { model.general.bannerCaptureEnabled },
+                        set: { model.updateBannerCapture($0) }
+                    ))
+                    Text("授权辅助功能后可在通知落库前约 5 秒转发；关闭或未授权时自动回退到数据库监听。")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    HStack {
+                        Text("实时捕获通知横幅（需辅助功能权限）")
+                        Spacer()
+                        Button("授权…") { model.requestAccessibilityAccess() }
+                    }
+                }
+#endif
             }
             Section(L("Updates")) {
                 HStack { Text(L("Version")); Spacer(); Text(model.appVersion) }

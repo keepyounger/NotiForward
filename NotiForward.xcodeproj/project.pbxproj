@@ -10,6 +10,7 @@
 		03EFC120B12AA8A5197F9DED /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C656C76FFA3BAA832E6132B /* MenuContentView.swift */; };
 		07266D7E901E8C78D0E618A5 /* RuleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E062B10F6DC4B25226B011CF /* RuleEngine.swift */; };
 		072ED764A7A76099A194CE86 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A51F71FCCF4883F93646F0 /* AnalyticsManager.swift */; };
+		0A3B7C1DDA6BC7B791DD2A99 /* ForwardCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4674D5D3DC536D40D05C5757 /* ForwardCoordinator.swift */; };
 		0D955F003A81245FBDC27585 /* BarkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04EE9383E90B9F150FF3C5A7 /* BarkClient.swift */; };
 		1822289CCE05ECC5BB959422 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230E5A649F5D44AEE0A484C7 /* GeneralSettingsView.swift */; };
 		1AC36F0AC73CFE4D10B22492 /* NotificationFolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 152272F1EAACB399977087E5 /* NotificationFolderAccess.swift */; };
@@ -28,6 +29,7 @@
 		43E44E278D5024D396FEEB33 /* LanguageBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0782D1BF44AE5F9468645DBF /* LanguageBundle.swift */; };
 		46486A205803575939A27EC5 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B8F5CB74C4C4106BFFA2BD47 /* Localizable.xcstrings */; };
 		46AB91203BED9329AEA13B08 /* Aptabase in Frameworks */ = {isa = PBXBuildFile; productRef = 92AC13410D456B71F4A76F10 /* Aptabase */; };
+		4DA3FB417CA2DC07C38FF641 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E006E69817F8870AFD957F /* Log.swift */; };
 		4DD5E089923FD433D035F2A1 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E006E69817F8870AFD957F /* Log.swift */; };
 		529594DCA1D87E20570B0792 /* ForwardCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4674D5D3DC536D40D05C5757 /* ForwardCoordinator.swift */; };
 		5440B0CC258B489FC80BEB97 /* BarkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99D2679F0737548159AF732A /* BarkTests.swift */; };
@@ -42,27 +44,27 @@
 		6DDD50BD94018393338A8F47 /* ClientSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9514A3BF85F6F71EC90E2305 /* ClientSettingsView.swift */; };
 		754A716A5CBC566E1C0842F2 /* Aptabase in Frameworks */ = {isa = PBXBuildFile; productRef = 2A61FA31726D46E27D9E05D0 /* Aptabase */; };
 		77703AACAD09EB60FC29760C /* NotificationDatabaseReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72B5977906E6D68452BB3A14 /* NotificationDatabaseReader.swift */; };
+		7B06A28C0845C07BA897D1DB /* LocalStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15DAD860B5E88CCDE53462BF /* LocalStoreTests.swift */; };
+		7E1A3219B1A6A0107A0603EB /* NotificationFolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 152272F1EAACB399977087E5 /* NotificationFolderAccess.swift */; };
 		802FE708998F2D590D25B801 /* RuleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E062B10F6DC4B25226B011CF /* RuleEngine.swift */; };
+		8A94CBEE7A42957C136264D8 /* BannerAccessibilityCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6F52D536C50F15F51775B71 /* BannerAccessibilityCapture.swift */; };
 		8BFED93A58FB1624D3E2DC30 /* DatabaseChangeMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3989B54B5634D11D817B997 /* DatabaseChangeMonitor.swift */; };
 		8D7CD4A490AFF99F4EB50FD5 /* BarkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04EE9383E90B9F150FF3C5A7 /* BarkClient.swift */; };
 		986AA00B7E1D730D850E7568 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205F4710D029D1CA038864FE /* SettingsView.swift */; };
 		993F72654A834E6CAC2C47D5 /* MenuContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C656C76FFA3BAA832E6132B /* MenuContentView.swift */; };
 		9B28F29A1D03ACB5C9EF27BA /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40EB7ECCA2A5F320890C88BB /* Updater.swift */; };
 		9CCDC26D334523BAC4EE1C7C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD178F07EC3A420AFF14993 /* Models.swift */; };
-		A1B2C3D4E5F60718293A4B5C /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29F6BE9A06502EF80909A97 /* LocalStore.swift */; };
-		A2B3C4D5E6F708192A3B4C5D /* LocalStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B4C5D6E7F8091A2B3C4D5E /* LocalStoreTests.swift */; };
-		A4B5C6D7E8F9012A3B4C5D6E /* NotificationFolderAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 152272F1EAACB399977087E5 /* NotificationFolderAccess.swift */; };
 		A59FC0771360084513998A6A /* DatabaseChangeMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3989B54B5634D11D817B997 /* DatabaseChangeMonitor.swift */; };
-		A5B6C7D8E9F0012A3B4C5D6E /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E006E69817F8870AFD957F /* Log.swift */; };
-		0A1B2C3D4E5F60718293A4B5 /* AppIconLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0BF518AA1558EB724EDB26 /* AppIconLookup.swift */; };
+		A8FFFEC8EB4CE5A8AF0A92C7 /* AppIconLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0BF518AA1558EB724EDB26 /* AppIconLookup.swift */; };
 		AA6DBA34B5A6ADF6266F559C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E9861BCD3311969B98287FA4 /* Assets.xcassets */; };
 		AAD926A840766391F6B95A13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E9861BCD3311969B98287FA4 /* Assets.xcassets */; };
-		AB1234567890123456789012 /* ForwardCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4674D5D3DC536D40D05C5757 /* ForwardCoordinator.swift */; };
+		AB657682FA0FBBAC33D6A68D /* BannerAccessibilityCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6F52D536C50F15F51775B71 /* BannerAccessibilityCapture.swift */; };
 		AFA7C4F3AC0902FB86B1B296 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A630E2723C34975201FC67C0 /* PrivacyInfo.xcprivacy */; };
 		B5A3208408B39CB6B2E277AF /* NotiForwardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B20E824ADDD85D90D71F867 /* NotiForwardApp.swift */; };
 		B796FFF53658723EACB20408 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A51F71FCCF4883F93646F0 /* AnalyticsManager.swift */; };
 		BCC998448842E6EA8EEE2C64 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29F6BE9A06502EF80909A97 /* LocalStore.swift */; };
 		BCCD00C00D8A484C138FAEE7 /* AppIconLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0BF518AA1558EB724EDB26 /* AppIconLookup.swift */; };
+		C4324F61F04055FBF8EB2530 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29F6BE9A06502EF80909A97 /* LocalStore.swift */; };
 		CBA53583BDEC3641DB4469B7 /* AppIconLookup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0BF518AA1558EB724EDB26 /* AppIconLookup.swift */; };
 		CF1F24BB51A389209638F6F1 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8524C939306C66A64E69939A /* InfoPlist.xcstrings */; };
 		CF68AC4A6BC33C5BE88B957D /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 4DACF3D6AA785904CA06054B /* Sparkle */; };
@@ -123,6 +125,7 @@
 		04EE9383E90B9F150FF3C5A7 /* BarkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkClient.swift; sourceTree = "<group>"; };
 		0782D1BF44AE5F9468645DBF /* LanguageBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageBundle.swift; sourceTree = "<group>"; };
 		152272F1EAACB399977087E5 /* NotificationFolderAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationFolderAccess.swift; sourceTree = "<group>"; };
+		15DAD860B5E88CCDE53462BF /* LocalStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStoreTests.swift; sourceTree = "<group>"; };
 		16E49AE2F4C274DF12674204 /* NotiForwardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotiForwardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		18E006E69817F8870AFD957F /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
 		205F4710D029D1CA038864FE /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -142,10 +145,10 @@
 		9514A3BF85F6F71EC90E2305 /* ClientSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientSettingsView.swift; sourceTree = "<group>"; };
 		99D2679F0737548159AF732A /* BarkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarkTests.swift; sourceTree = "<group>"; };
 		9B20E824ADDD85D90D71F867 /* NotiForwardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotiForwardApp.swift; sourceTree = "<group>"; };
-		A3B4C5D6E7F8091A2B3C4D5E /* LocalStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStoreTests.swift; sourceTree = "<group>"; };
 		A630E2723C34975201FC67C0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AC0BF518AA1558EB724EDB26 /* AppIconLookup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconLookup.swift; sourceTree = "<group>"; };
 		B8F5CB74C4C4106BFFA2BD47 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		D6F52D536C50F15F51775B71 /* BannerAccessibilityCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAccessibilityCapture.swift; sourceTree = "<group>"; };
 		E062B10F6DC4B25226B011CF /* RuleEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleEngine.swift; sourceTree = "<group>"; };
 		E29F6BE9A06502EF80909A97 /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
 		E3989B54B5634D11D817B997 /* DatabaseChangeMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseChangeMonitor.swift; sourceTree = "<group>"; };
@@ -238,7 +241,7 @@
 			isa = PBXGroup;
 			children = (
 				99D2679F0737548159AF732A /* BarkTests.swift */,
-				A3B4C5D6E7F8091A2B3C4D5E /* LocalStoreTests.swift */,
+				15DAD860B5E88CCDE53462BF /* LocalStoreTests.swift */,
 				51A76DF583B68E5336179AA1 /* RuleEngineTests.swift */,
 			);
 			path = Tests;
@@ -278,6 +281,7 @@
 			isa = PBXGroup;
 			children = (
 				36AF6406A3EF7747A9EA6793 /* AppCatalog.swift */,
+				D6F52D536C50F15F51775B71 /* BannerAccessibilityCapture.swift */,
 				E3989B54B5634D11D817B997 /* DatabaseChangeMonitor.swift */,
 				72B5977906E6D68452BB3A14 /* NotificationDatabaseReader.swift */,
 				152272F1EAACB399977087E5 /* NotificationFolderAccess.swift */,
@@ -400,25 +404,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2720;
-				TargetAttributes = {
-					08B2A82F5B1E1F94E7CE5BB8 = {
-						DevelopmentTeam = U2NEAJ73J2;
-						ProvisioningStyle = Automatic;
-					};
-					301F1D7DFFD5B94153B30204 = {
-						DevelopmentTeam = U2NEAJ73J2;
-						ProvisioningStyle = Automatic;
-					};
-					5F50C3DACFBC8B5E197FF15D = {
-						DevelopmentTeam = U2NEAJ73J2;
-						ProvisioningStyle = Automatic;
-					};
-					D3D778BB938B609A3C6FE433 = {
-						DevelopmentTeam = U2NEAJ73J2;
-						ProvisioningStyle = Automatic;
-					};
-				};
+				LastUpgradeCheck = 2710;
 			};
 			buildConfigurationList = 63630489A1E78FCADDCCF47D /* Build configuration list for PBXProject "NotiForward" */;
 			developmentRegion = en;
@@ -489,6 +475,7 @@
 				1E667E2D70D07E4DEE85642B /* AppCatalog.swift in Sources */,
 				CBA53583BDEC3641DB4469B7 /* AppIconLookup.swift in Sources */,
 				31E54709D9B4F5768F3A2C75 /* AppModel.swift in Sources */,
+				8A94CBEE7A42957C136264D8 /* BannerAccessibilityCapture.swift in Sources */,
 				0D955F003A81245FBDC27585 /* BarkClient.swift in Sources */,
 				6DDD50BD94018393338A8F47 /* ClientSettingsView.swift in Sources */,
 				8BFED93A58FB1624D3E2DC30 /* DatabaseChangeMonitor.swift in Sources */,
@@ -517,6 +504,7 @@
 				6458BDF770A16900C5A57F30 /* AppCatalog.swift in Sources */,
 				BCCD00C00D8A484C138FAEE7 /* AppIconLookup.swift in Sources */,
 				39DEC99468BCABDBF385C4D8 /* AppModel.swift in Sources */,
+				AB657682FA0FBBAC33D6A68D /* BannerAccessibilityCapture.swift in Sources */,
 				8D7CD4A490AFF99F4EB50FD5 /* BarkClient.swift in Sources */,
 				55E8422206776B3989EA1A0E /* ClientSettingsView.swift in Sources */,
 				A59FC0771360084513998A6A /* DatabaseChangeMonitor.swift in Sources */,
@@ -549,16 +537,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1B2C3D4E5F60718293A4B5C /* LocalStore.swift in Sources */,
+				A8FFFEC8EB4CE5A8AF0A92C7 /* AppIconLookup.swift in Sources */,
 				F87D62AD3E7E9CA2BFDBFC61 /* BarkClient.swift in Sources */,
-				A2B3C4D5E6F708192A3B4C5D /* LocalStoreTests.swift in Sources */,
-				AB1234567890123456789012 /* ForwardCoordinator.swift in Sources */,
-				A4B5C6D7E8F9012A3B4C5D6E /* NotificationFolderAccess.swift in Sources */,
-				A5B6C7D8E9F0012A3B4C5D6E /* Log.swift in Sources */,
 				5440B0CC258B489FC80BEB97 /* BarkTests.swift in Sources */,
-				0A1B2C3D4E5F60718293A4B5 /* AppIconLookup.swift in Sources */,
+				0A3B7C1DDA6BC7B791DD2A99 /* ForwardCoordinator.swift in Sources */,
 				43E44E278D5024D396FEEB33 /* LanguageBundle.swift in Sources */,
+				C4324F61F04055FBF8EB2530 /* LocalStore.swift in Sources */,
+				7B06A28C0845C07BA897D1DB /* LocalStoreTests.swift in Sources */,
+				4DA3FB417CA2DC07C38FF641 /* Log.swift in Sources */,
 				6820E7F8017FCEDA134F9F1D /* Models.swift in Sources */,
+				7E1A3219B1A6A0107A0603EB /* NotificationFolderAccess.swift in Sources */,
 				802FE708998F2D590D25B801 /* RuleEngine.swift in Sources */,
 				33DCC2898FE3C0B0B5F2B790 /* RuleEngineTests.swift in Sources */,
 			);
@@ -585,17 +573,19 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = LoginItem/LoginItem.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LoginItem/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward.LoginItem;
 				PRODUCT_NAME = NotiForwardLoginItem;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -605,9 +595,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = NotiForward/NotiForward.entitlements;
+				CODE_SIGN_ENTITLEMENTS = NotiForward/NotiForwardDirect.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NotiForward/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -615,9 +606,10 @@
 					"@executable_path/../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward;
 				PRODUCT_NAME = NotiForward;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -627,16 +619,18 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward.tests;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -645,8 +639,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -679,13 +671,11 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 23;
-				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = U2NEAJ73J2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -704,7 +694,6 @@
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
@@ -715,16 +704,18 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward.tests;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -733,9 +724,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = NotiForward/NotiForward.entitlements;
+				CODE_SIGN_ENTITLEMENTS = NotiForward/NotiForwardDirect.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NotiForward/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -743,9 +735,10 @@
 					"@executable_path/../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward;
 				PRODUCT_NAME = NotiForward;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -756,17 +749,19 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = LoginItem/LoginItem.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LoginItem/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward.LoginItem;
 				PRODUCT_NAME = NotiForwardLoginItem;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 			};
@@ -777,8 +772,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = NotiForward/NotiForwardAppStore.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NotiForward/InfoAppStore.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -786,10 +782,11 @@
 					"@executable_path/../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D APP_STORE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward;
 				PRODUCT_NAME = NotiForward;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -800,8 +797,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = NotiForward/NotiForwardAppStore.entitlements;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = NotiForward/InfoAppStore.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -809,10 +807,11 @@
 					"@executable_path/../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
 				OTHER_SWIFT_FLAGS = "$(inherited) -D APP_STORE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.ct106.notiforward;
 				PRODUCT_NAME = NotiForward;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -822,8 +821,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -856,13 +853,11 @@
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 23;
-				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = U2NEAJ73J2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -888,7 +883,6 @@
 				);
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;

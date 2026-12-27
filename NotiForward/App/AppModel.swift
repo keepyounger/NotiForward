@@ -39,6 +39,10 @@ final class AppModel: ObservableObject {
     private var store: LocalStore?
     private var coordinator: ForwardCoordinator?
     private var monitorTask: Task<Void, Never>?
+    private var bannerCaptureTask: Task<Void, Never>?
+    private var accessibilityPollTask: Task<Void, Never>?
+    private var axForwarded: [UUID: Date] = [:]
+    @Published var isAccessibilityAuthorized = false
     private var registrationTasks: [UUID: Task<Void, Never>] = [:]
     @Published var registeringDeviceIDs: Set<UUID> = []
     private var hasStarted = false
@@ -85,6 +89,7 @@ final class AppModel: ObservableObject {
             monitorTask = Task { [weak self] in await self?.runCapture(store: store, coordinator: coordinator) }
             catalog = await Task.detached(priority: .utility) { AppCatalog.load() }.value
             recentSources = try await store.recentSources()
+            startBannerCapture(coordinator: coordinator)
         } catch {
             captureStatus = .failed(error.localizedDescription)
         }
@@ -122,17 +127,22 @@ final class AppModel: ObservableObject {
                 Log.capture.info("Capturing with \(seen.count) known notification(s)")
                 let monitor = DatabaseChangeMonitor(databasePath: reader.databasePath)
                 defer { monitor.stop() }
+                var wokeByEvent = false
                 while !Task.isCancelled {
+                    let readStart = Date()
                     let records = try await reader.recentRecords(limit: Int(Int32.max)).reversed()
                     let snapshot = Set(records.map(\.captureSignature))
                     let changed = records.filter { !seen.contains($0.captureSignature) }
                     if !changed.isEmpty {
-                        Log.capture.info("Read \(changed.count) new or updated notification(s)")
+                        let readMs = Int(Date().timeIntervalSince(readStart) * 1_000)
+                        let wakeKind = wokeByEvent ? "event" : "timeout"
+                        Log.capture.info("Read \(changed.count) new or updated notification(s) in \(readMs)ms (wake: \(wakeKind, privacy: .public))")
                         try await store.recordRecentSources(from: changed)
                         recentSources = try await store.recentSources()
                     }
                     if !isPaused {
                         for notification in changed {
+                            if wasForwardedFromBanner(notification.id) { continue }
                             _ = try await coordinator.receive(notification)
                         }
                     }
@@ -145,9 +155,12 @@ final class AppModel: ObservableObject {
                     if !isPaused { await deliverPending(coordinator) }
                     // Sleep until Notification Center writes its database. The timeout is only a
                     // safety net for missed file events and delivery retries.
-                    await monitor.waitForChange(timeout: 5)
+                    wokeByEvent = await monitor.waitForChange(timeout: 1.5)
                     // Notification Center writes several times per notification; let it settle.
-                    try? await Task.sleep(nanoseconds: 150_000_000)
+                    // No settle needed after the safety-net timeout, which already waited 1.5s.
+                    if wokeByEvent {
+                        try? await Task.sleep(nanoseconds: 50_000_000)
+                    }
                 }
             } catch NotificationDatabaseError.permissionDenied {
                 if captureStatus != .permissionRequired {
@@ -173,6 +186,97 @@ final class AppModel: ObservableObject {
         } catch {
             deliveryError = error.localizedDescription
         }
+    }
+
+    // MARK: - Accessibility banner capture
+
+    private func startBannerCapture(coordinator: ForwardCoordinator) {
+        bannerCaptureTask?.cancel()
+        bannerCaptureTask = nil
+        isAccessibilityAuthorized = BannerAccessibilityCapture.isAuthorized
+        guard general.bannerCaptureEnabled else {
+            Log.capture.notice("Banner accessibility capture disabled")
+            return
+        }
+        guard isAccessibilityAuthorized else {
+            Log.capture.notice("Accessibility permission not granted; using database capture only")
+            return
+        }
+        Log.capture.info("Banner accessibility capture started")
+        let capture = BannerAccessibilityCapture()
+        bannerCaptureTask = Task { [weak self] in
+            for await banner in capture.stream() {
+                guard let self, !Task.isCancelled else { break }
+                await self.handleBanner(banner, coordinator: coordinator)
+            }
+        }
+    }
+
+    func updateBannerCapture(_ enabled: Bool) {
+        general.bannerCaptureEnabled = enabled
+        saveSettings()
+        if let coordinator = self.coordinator { startBannerCapture(coordinator: coordinator) }
+    }
+
+    func requestAccessibilityAccess() {
+        BannerAccessibilityCapture.requestAccess()
+        accessibilityPollTask?.cancel()
+        accessibilityPollTask = Task { [weak self] in
+            // Poll briefly so granting permission in System Settings takes effect without relaunch.
+            for _ in 0..<12 {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                guard let self, !Task.isCancelled else { return }
+                if self.isAccessibilityAuthorized {
+                    if let coordinator = self.coordinator {
+                        self.startBannerCapture(coordinator: coordinator)
+                    }
+                    return
+                }
+            }
+        }
+    }
+
+    private func handleBanner(_ banner: BannerNotification, coordinator: ForwardCoordinator) async {
+        guard !isPaused else { return }
+        let now = Date()
+        axForwarded = axForwarded.filter { now.timeIntervalSince($0.value) < 120 }
+        axForwarded[banner.id] = now
+        let bundleID = bundleID(forAppName: banner.appName)
+        let scheme = AppURLScheme.preferred(bundleID: bundleID,
+                                            schemes: CatalogApp.resolve(bundleID: bundleID).urlSchemes)
+        let notification = CapturedNotification(
+            id: banner.id,
+            databaseID: 0,
+            sourceBundleID: bundleID,
+            sourceAppName: banner.appName,
+            title: banner.title,
+            subtitle: banner.subtitle,
+            body: banner.body,
+            originalDate: banner.capturedAt,
+            capturedDate: banner.capturedAt,
+            openURL: scheme.map { "\($0)://" }
+        )
+        do {
+            _ = try await coordinator.receive(notification)
+            await deliverPending(coordinator)
+        } catch {
+            Log.capture.error("Banner forwarding failed: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func wasForwardedFromBanner(_ id: UUID) -> Bool {
+        guard let date = axForwarded.removeValue(forKey: id) else { return false }
+        return Date().timeIntervalSince(date) < 120
+    }
+
+    private func bundleID(forAppName name: String) -> String {
+        func normalize(_ value: String) -> String {
+            value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
+                .components(separatedBy: CharacterSet.alphanumerics.inverted).joined()
+        }
+        let target = normalize(name)
+        guard !target.isEmpty else { return "ax.unknown" }
+        return catalog.first { normalize($0.name) == target }?.bundleID ?? "ax.\(target)"
     }
 
     func saveSettings() {

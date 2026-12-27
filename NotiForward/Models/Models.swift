@@ -245,12 +245,13 @@ struct GeneralSettings: Codable, Equatable, Sendable {
     var launchAtLogin = false
     var barkDevices: [BarkConfiguration] = []
     var language: AppLanguage = .system
+    var bannerCaptureEnabled = true
 
     var isBarkConfigured: Bool { barkDevices.contains(where: \.isConfigured) }
     var configuredBarkDevices: [BarkConfiguration] { barkDevices.filter(\.isConfigured) }
 
     private enum CodingKeys: String, CodingKey {
-        case launchAtLogin, barkDevices, bark, language
+        case launchAtLogin, barkDevices, bark, language, bannerCaptureEnabled
     }
 
     init() {}
@@ -260,6 +261,7 @@ struct GeneralSettings: Codable, Equatable, Sendable {
         try container.encode(launchAtLogin, forKey: .launchAtLogin)
         try container.encode(barkDevices, forKey: .barkDevices)
         try container.encode(language, forKey: .language)
+        try container.encode(bannerCaptureEnabled, forKey: .bannerCaptureEnabled)
     }
 
     // Decoded field by field so settings saved by older builds keep loading.
@@ -274,6 +276,7 @@ struct GeneralSettings: Codable, Equatable, Sendable {
             barkDevices = []
         }
         language = try container.decodeIfPresent(AppLanguage.self, forKey: .language) ?? .system
+        bannerCaptureEnabled = try container.decodeIfPresent(Bool.self, forKey: .bannerCaptureEnabled) ?? true
     }
 }
 

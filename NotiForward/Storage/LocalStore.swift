@@ -30,6 +30,7 @@ actor LocalStore {
         let url = directory.appendingPathComponent("noti-forward.sqlite")
 #if !APP_STORE
         Self.migrateFromUnsandboxedLocation(to: url)
+        Self.migrateFromSandboxedLocation(to: url)
 #endif
         try self.init(databaseURL: url)
     }
@@ -60,6 +61,20 @@ actor LocalStore {
         guard legacy.path != url.path, fileManager.fileExists(atPath: legacy.path) else { return }
         for suffix in ["", "-wal", "-shm"] {
             let source = URL(fileURLWithPath: legacy.path + suffix)
+            guard fileManager.fileExists(atPath: source.path) else { continue }
+            try? fileManager.copyItem(at: source, to: URL(fileURLWithPath: url.path + suffix))
+        }
+    }
+
+    /// Unsandboxed direct builds reuse settings from a previously sandboxed installation.
+    private static func migrateFromSandboxedLocation(to url: URL) {
+        let fileManager = FileManager.default
+        guard !fileManager.fileExists(atPath: url.path) else { return }
+        let sandboxed = realHomeDirectory
+            .appendingPathComponent("Library/Containers/com.ct106.notiforward/Data/Library/Application Support/NotiForward/noti-forward.sqlite")
+        guard sandboxed.path != url.path, fileManager.fileExists(atPath: sandboxed.path) else { return }
+        for suffix in ["", "-wal", "-shm"] {
+            let source = URL(fileURLWithPath: sandboxed.path + suffix)
             guard fileManager.fileExists(atPath: source.path) else { continue }
             try? fileManager.copyItem(at: source, to: URL(fileURLWithPath: url.path + suffix))
         }

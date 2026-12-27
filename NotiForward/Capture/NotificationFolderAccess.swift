@@ -40,6 +40,10 @@ enum NotificationFolderAccess {
     /// Resolves the saved bookmark, refreshing it when macOS reports it stale.
     /// Callers still have to call `startAccessingSecurityScopedResource()`.
     static func resolveFolder() -> URL? {
+        // The unsandboxed direct build can read this folder directly (subject to TCC).
+        if ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] == nil {
+            return expectedFolder
+        }
         guard let data = UserDefaults.standard.data(forKey: defaultsKey) else { return nil }
         var isStale = false
         guard let url = try? URL(resolvingBookmarkData: data, options: .withSecurityScope,
